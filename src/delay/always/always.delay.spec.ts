@@ -18,7 +18,7 @@ describe(AlwaysDelay.name, () => {
   it(`when calling #apply, the delay is equal to the starting delay`, async () => {
     const spy = jest.fn();
     delay.apply().then(spy);
-    jest.runTimersToTime(options.startingDelay);
+    jest.advanceTimersByTime(options.startingDelay);
     await Promise.resolve();
 
     expect(spy).toHaveBeenCalledTimes(1);
@@ -30,7 +30,7 @@ describe(AlwaysDelay.name, () => {
 
     const spy = jest.fn();
     delay.apply().then(spy);
-    jest.runTimersToTime(options.startingDelay * options.timeMultiple);
+    jest.advanceTimersByTime(options.startingDelay * options.timeMultiple);
     await Promise.resolve();
 
     expect(spy).toHaveBeenCalledTimes(1);
@@ -43,7 +43,7 @@ describe(AlwaysDelay.name, () => {
 
     const spy = jest.fn();
     delay.apply().then(spy);
-    jest.runTimersToTime(
+    jest.advanceTimersByTime(
       options.startingDelay * Math.pow(options.timeMultiple, attemptNumber)
     );
     await Promise.resolve();
@@ -57,7 +57,7 @@ describe(AlwaysDelay.name, () => {
 
     const spy = jest.fn();
     delay.apply().then(spy);
-    jest.runTimersToTime(options.maxDelay);
+    jest.advanceTimersByTime(options.maxDelay);
     await Promise.resolve();
 
     expect(spy).toHaveBeenCalledTimes(1);
